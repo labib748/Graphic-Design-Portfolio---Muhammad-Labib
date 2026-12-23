@@ -131,19 +131,19 @@ const COVER_V2=true;
   /* ---------- isi ---------- */
   const C={x:1060,y:440};
   const sideSvg=(inner)=>`<svg viewBox="0 0 236 330" aria-hidden="true">${inner}</svg>`;
-  const rings=T.rings?`<div class="px" style="--d:10"><svg class="bgs" viewBox="0 0 1456 819" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  const rings=T.rings?`<div class="px c-rg" style="--d:10"><svg class="bgs" viewBox="0 0 1456 819" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <g transform="translate(${C.x} ${C.y})" fill="none">
       <circle class="ring" style="--i:0;--sp:cvspin" r="300" stroke="rgba(255,255,255,.13)" stroke-width="9" stroke-dasharray="1.2 16"/>
       <circle class="ring" style="--i:1;--sp:cvspinr" r="248" stroke="rgba(255,255,255,.2)" stroke-width="1.2" stroke-dasharray="2 9"/>
       <circle class="ring" style="--i:2;--sp:cvspin" r="196" stroke="rgba(255,77,109,.7)" stroke-width="1.4" stroke-dasharray="330 70 120 70"/>
     </g></svg></div>`:'';
   const art=`
-  <div class="px" style="--d:-5"><svg class="bgs" viewBox="0 0 1456 819" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <div class="px c-fr" style="--d:-5"><svg class="bgs" viewBox="0 0 1456 819" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <rect class="frame dr" pathLength="1" x="36" y="100" width="1384" height="683" fill="none" stroke="rgba(255,255,255,.17)"/>
     <path class="mk dr" pathLength="1" d="M28 100h16M36 92v16M1412 100h16M1420 92v16M28 783h16M36 775v16M1412 783h16M1420 775v16" fill="none" stroke="#ff5a78" stroke-width="1.4"/>
   </svg></div>
   ${rings}
-  <div class="px" style="--d:22">
+  <div class="px c-cd" style="--d:22">
     <!-- kartu kanan (belakang) -->
     <div class="fl f3"><div class="card sd" style="--i:0;--w:${E(236)};--h:${E(330)};--rd:${E(22)};--r:12deg;--tx:${E(112)};--ty:${E(-10)};--bgc:linear-gradient(160deg,#8a1233,#2a0814)"><div class="face">${sideSvg(`
       <circle cx="118" cy="150" r="66" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/><circle cx="118" cy="150" r="40" fill="rgba(255,255,255,.14)"/>
@@ -164,16 +164,16 @@ const COVER_V2=true;
         <div class="face back">
           <div class="kick" style="color:#ff5a78">${T.back.kicker}</div>
           <div class="ttl">${T.back.title}</div>
-          <div class="rows">${T.contacts.map(c=>`<a href="${c.u}" ${/^https?:/.test(c.u)?'target="_blank" rel="noopener"':''}><span class="ib">${svg(c.i)}</span><span><b>${c.n}</b><i>${c.v}</i></span>${svg('go','ic go')}</a>`).join('')}</div>
+          <div class="rows">${T.contacts.map(c=>`<a href="${c.u}" ${/^https?:/.test(c.u)?'target="_blank" rel="noopener"':''}><span class="ib">${svg(c.i)}</span><span><b>${c.n}</b><i>${c.v.replace('@','<wbr>@')}</i></span>${svg('go','ic go')}</a>`).join('')}</div>
           <button class="bk" type="button">${svg('rot')}${T.back.button}</button>
         </div>
       </div></div></div></div>
   </div>
-  <div class="px" style="--d:7">
+  <div class="px c-tx" style="--d:7">
     <div class="abs eb" style="left:${E(120)};top:${E(228)};display:flex;align-items:center;gap:${E(22)};font:600 ${E(17)}/1 Montserrat;letter-spacing:.42em;color:#ff5a78"><span class="fu" style="--i:1">${T.eyebrow}</span><i></i></div>
     <h2 class="abs name" aria-hidden="true" style="left:${E(116)};top:${E(262)};font-size:${E(96)}"><span class="ln"><span style="--i:0">${T.first}</span></span><span class="ln l2"><span style="--i:1">${T.last}</span></span></h2>
-    <div class="abs fu" style="--i:4;left:${E(120)};top:${E(486)};font:600 ${E(17)}/1 Montserrat;letter-spacing:.5em;color:rgba(255,255,255,.88)">${T.role}</div>
-    <div class="abs" style="left:${E(120)};top:${E(538)};display:flex;gap:${E(14)}">${T.chips.map((c,i)=>`<span class="chip fu" style="--i:${5+i};font-size:${E(13)};padding:${E(11)} ${E(22)}">${c}</span>`).join('')}</div>
+    <div class="abs fu c-rl" style="--i:4;left:${E(120)};top:${E(486)};font:600 ${E(17)}/1 Montserrat;letter-spacing:.5em;color:rgba(255,255,255,.88)">${T.role}</div>
+    <div class="abs c-ch" style="left:${E(120)};top:${E(538)};display:flex;gap:${E(14)}">${T.chips.map((c,i)=>`<span class="chip fu" style="--i:${5+i};font-size:${E(13)};padding:${E(11)} ${E(22)}">${c}</span>`).join('')}</div>
     <a class="abs sc fu" href="#about" aria-label="Scroll to About Me" style="--i:9;left:${E(120)};top:${E(706)};font:600 ${E(11)}/1 Montserrat;letter-spacing:.4em"><span class="rail"><span class="dot"></span></span>SCROLL</a>
   </div>`;
   const cv=document.createElement('div'); cv.className='cv'; cv.innerHTML=art; st.prepend(cv); sec.classList.add('cv2');
@@ -189,8 +189,8 @@ const COVER_V2=true;
 
   /* ---------- jalankan animasi saat halaman terlihat; ulangi tiap masuk lagi ---------- */
   new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.intersectionRatio>=.35)cv.classList.add('play'); else if(e.intersectionRatio===0){cv.classList.remove('play');flip(false)}
-  }),{threshold:[0,.35]}).observe(sec);
+    if(e.intersectionRatio>=.25)cv.classList.add('play'); else if(e.intersectionRatio===0){cv.classList.remove('play');flip(false)}
+  }),{threshold:[0,.25]}).observe(sec);
 
   /* ---------- parallax halus mengikuti kursor ---------- */
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)

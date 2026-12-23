@@ -93,8 +93,8 @@ const FINALE=true;
   /* ---------- saat halaman tiba: tampilkan UI + ledakan kecil di belakang tulisan; ulangi tiap masuk lagi ---------- */
   let arrived=false;
   new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.intersectionRatio>=.55&&!arrived){arrived=true; ui.classList.add('in');
+    if(e.intersectionRatio>=.25&&!arrived){arrived=true; ui.classList.add('in');
       setTimeout(()=>{const r=st.getBoundingClientRect(),s=sec.getBoundingClientRect(); burst(r.left-s.left+r.width/2,r.top-s.top+r.height*.5,80,1.45)},350)}
     else if(e.intersectionRatio===0){arrived=false; ui.classList.remove('in','drawn'); pts.length=0}
-  }),{threshold:[0,.55]}).observe(sec);
+  }),{threshold:[0,.25]}).observe(sec);
 })();

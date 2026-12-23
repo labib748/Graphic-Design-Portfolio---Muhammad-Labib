@@ -26,7 +26,7 @@ sec('about t-about',`
 <line id="cl" x1="60" y1="76" x2="60" y2="108" stroke="#b8923c" stroke-width="1.4" stroke-linecap="round"/>
 <line id="cl2" x1="60" y1="76" x2="60" y2="108" stroke="#f3dd9a" stroke-width="1.4" stroke-dasharray="1.3 1.3" opacity=".85"/>
 <g id="pull" tabindex="0" role="button" aria-pressed="false" aria-label="Pull the lamp cord to show or hide About Me" transform="translate(60 108)">
-<circle class="hit" r="15" cy="8"/><circle class="glow" r="11" cy="8"/><circle class="ring" r="13" cy="8"/>
+<circle class="hit" r="26" cy="8"/><circle class="glow" r="11" cy="8"/><circle class="ring" r="13" cy="8"/>
 <circle r="1.7" fill="url(#gMt)"/><rect x="-3.3" y="1.8" width="6.6" height="12.5" rx="3.2" fill="url(#gMt)" stroke="#6e5424" stroke-width=".4"/>
 <path d="M-1.4 4.2v7" stroke="#fff6cf" stroke-opacity=".5" stroke-width=".9" stroke-linecap="round"/></g></svg>
 <span id="hint" aria-hidden="true"><b>↓</b> Pull to light up</span>
@@ -56,7 +56,7 @@ $('#app').innerHTML=out.join('');
 
 /* nav highlight */
 const links=[...document.querySelectorAll('#nav a')];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=e.target.dataset.nav;links.forEach(a=>a.classList.toggle('on',a.hash==='#'+k))}}),{threshold:.55});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=e.target.dataset.nav;links.forEach(a=>a.classList.toggle('on',a.hash==='#'+k))}}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
 document.querySelectorAll('.s').forEach(s=>io.observe(s));
 
 /* lamp: tali menyatu dengan lampu (SVG). Tarik = ujung tali mengikuti kursor, lepas = memantul kembali. Lampu diam. */

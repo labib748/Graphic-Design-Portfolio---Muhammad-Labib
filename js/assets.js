@@ -312,9 +312,9 @@ if(location.search.includes('grid')){
     });
 
     /* --- orbit --- */
-    const place=()=>{const k=K();for(const it of icons){
-      const x=C.x+it.rho*O.aspect*Math.cos(it.th), y=C.y+it.rho*Math.sin(it.th), d=Math.sin(it.th);   /* d>0 = sisi depan */
-      it.w.style.transform=`translate(${x*k}px,${y*k}px) translate(-50%,-50%) scale(${1+.16*d})`;
+    const place=()=>{const k=K(),mb=document.documentElement.classList.contains('mb'),ax=mb?.6:1;for(const it of icons){
+      const x=C.x+it.rho*O.aspect*ax*Math.cos(it.th), y=C.y+it.rho*Math.sin(it.th), d=Math.sin(it.th);   /* d>0 = sisi depan */
+      it.w.style.transform=`translate(${x*k}px,${y*k}px) translate(-50%,-50%) scale(${(mb?.82:1)+.16*d})`;
       it.w.style.zIndex=it.hover?4:(d>0?3:1)}};
     let raf=0,last=0,on=false,stopT;
     let sp=1;                                                           /* faktor kecepatan global: 0 = semua berhenti */

@@ -1,0 +1,248 @@
+/* =======================================================================
+   GAYA RESPONSIVE HP & TABLET PORTRAIT (<= 820px)
+   ======================================================================= */
+html{scroll-snap-type:none}
+body{overflow-x:hidden}
+
+/* --- Navigasi horizontal di atas --- */
+#nav{
+  top:max(10px,env(safe-area-inset-top));
+  left:10px;
+  right:10px;
+  padding:5px 10px;
+  gap:4px;
+  border-width:1.5px;
+  font-size:12px;
+  overflow-x:auto;
+  scroll-padding-inline:12px;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+#nav::-webkit-scrollbar{display:none}
+#nav a{padding:.55em .95em;font-size:12px}
+
+/* --- Section umum --- */
+.s{min-height:auto;padding:0;display:block}
+.s:not(.cover):not(.about) .st{display:none}
+
+.mob{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  padding:72px 18px 42px;
+  gap:18px;
+  position:relative;
+  z-index:1;
+}
+.mob.m-div{
+  min-height:54svh;
+  justify-content:center;
+  align-items:center;
+  padding:68px 10px 44px;
+}
+
+.m-title{width:100%;overflow:hidden;display:flex;justify-content:center}
+.m-title img{width:118%;max-width:none;height:auto;display:block;object-fit:contain;pointer-events:none;user-select:none}
+
+.m-h{
+  font:400 clamp(24px,6.8vw,34px)/1.1 "Bodoni Moda",serif;
+  letter-spacing:-.02em;
+  margin:0;
+}
+
+/* --- Grid slot konten --- */
+.m-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.m-slot{margin:0;display:flex;flex-direction:column;gap:7px;min-width:0}
+.m-slot.m-wide{grid-column:1 / -1}
+.m-slot.m-odd-last{grid-column:1 / -1;width:calc(50% - 6px);justify-self:center}
+.m-slot.m-solo{grid-column:1 / -1;width:min(64%,250px);justify-self:center}
+
+.m-box{
+  position:relative;
+  width:100%;
+  border-radius:12px;
+  overflow:hidden;
+  background:rgba(255,255,255,.07);
+}
+.m-slot.m-shadow .m-box{box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.m-box img{display:block;width:100%;height:100%;object-fit:cover}
+.m-box.miss::before{
+  content:attr(data-n);
+  position:absolute;inset:0;display:grid;place-items:center;
+  padding:10px;text-align:center;font-size:11px;opacity:.6;word-break:break-all;
+}
+.m-cap{font:400 13.5px/1.2 "Bodoni Moda",serif;text-align:center;opacity:.95}
+
+/* --- Aqua Sweeper panels (p22) --- */
+.m-slot.m-panel{
+  background:rgba(7,70,130,.55);
+  border-radius:14px;
+  padding:10px;
+  gap:8px;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.m-slot.m-panel .m-box{background:transparent;border-radius:8px}
+.m-slot.m-panel .m-box img{object-fit:contain}
+.m-cap-in{font:400 13.5px/1.2 "Bodoni Moda",serif;text-align:center;color:#fff}
+
+/* --- BMW A-board (p19): papan putih utuh --- */
+.s[data-page=p19] .m-box{background:#fff}
+.s[data-page=p19] .m-box img{object-fit:contain}
+
+/* --- Blok Info (Project / Client / Role / Tools) --- */
+.m-info{
+  list-style:none;
+  padding:0;
+  margin:4px 0 0;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:13px;
+  font-size:13.5px;
+}
+.m-info li{display:flex;align-items:flex-start;gap:11px}
+.m-info svg{width:28px;height:28px;flex:none;stroke:currentColor;fill:none;stroke-width:1.4;margin-top:2px}
+.m-info b{display:block;font:400 17px/1.15 "Bodoni Moda",serif;margin-bottom:2px}
+.m-info span{display:block;font-weight:300;line-height:1.3;opacity:.92}
+
+/* --- Cover (p01) --- */
+.s.cover{min-height:100svh;display:flex;align-items:stretch}
+.s.cover .st{
+  width:100%;height:auto;aspect-ratio:auto;
+  --u:3.4vw;font-size:var(--u);
+  display:flex;flex-direction:column;
+  padding:74px 20px 28px;
+}
+.s.cover .cv{
+  position:static;
+  display:flex;flex-direction:column;gap:22px;
+  width:100%;flex:1;justify-content:center;
+  pointer-events:auto;
+}
+.s.cover .cv .c-fr,.s.cover .cv .c-rg{display:none}
+.s.cover .cv .c-tx{position:static;translate:none;display:flex;flex-direction:column;gap:10px;order:-1}
+.s.cover .cv .c-tx .abs{position:static!important;white-space:normal}
+.s.cover .cv .c-tx .eb{font-size:11px!important;letter-spacing:.28em!important;gap:12px!important}
+.s.cover .cv .c-tx .eb i{width:46px}
+.s.cover .cv .c-tx .name{font-size:clamp(42px,13vw,66px)!important;line-height:.96}
+.s.cover .cv .c-tx .c-rl{font-size:11.5px!important;letter-spacing:.34em!important;margin-top:2px}
+.s.cover .cv .c-tx .c-ch{flex-wrap:wrap;gap:8px!important;margin-top:4px}
+.s.cover .cv .c-tx .chip{font-size:11.5px!important;padding:7px 14px!important}
+.s.cover .cv .c-tx a.sc{display:none!important}
+
+.s.cover .cv .c-cd{
+  position:relative;translate:none;
+  width:100%;height:clamp(340px,92vw,420px);
+  display:grid;place-items:center;
+}
+.s.cover .cv .fl{left:50%!important;top:50%!important}
+.s.cover .cv .f2 .card{--tx:calc(var(--u)*-4.6)!important;--ty:calc(var(--u)*1.1)!important;--r:-8deg!important}
+.s.cover .cv .f3 .card{--tx:calc(var(--u)*4.6)!important;--ty:calc(var(--u)*-.6)!important;--r:9deg!important}
+.s.cover .cv .card{--w:clamp(220px,62vw,272px)!important;--h:calc(var(--w)*1.39)!important;--rd:20px!important}
+.s.cover .cv .sd.card{--w:clamp(185px,52vw,230px)!important;--h:calc(var(--w)*1.4)!important;--rd:18px!important}
+
+.s.cover .cv .front{padding:20px}
+.s.cover .cv .kick{font-size:9.5px;letter-spacing:.24em}
+.s.cover .cv .ttl{font-size:clamp(32px,9.5vw,42px);margin-top:12px}
+.s.cover .cv .icons{gap:8px}
+.s.cover .cv .icons span{width:34px;height:34px}
+.s.cover .cv .icons .ic{width:17px;height:17px}
+.s.cover .cv .hint{margin-top:14px;font-size:10px;letter-spacing:.22em;gap:8px}
+.s.cover .cv .hint .ic{width:14px;height:14px}
+
+.s.cover .cv .back{padding:16px}
+.s.cover .cv .back .ttl{font-size:19px;margin-top:5px}
+.s.cover .cv .rows{gap:6px;margin-top:10px}
+.s.cover .cv .rows a{padding:7px 9px;gap:8px;border-radius:10px}
+.s.cover .cv .rows .ib{width:26px;height:26px}
+.s.cover .cv .rows .ib .ic{width:14px;height:14px}
+.s.cover .cv .rows b{font-size:8px;letter-spacing:.18em}
+.s.cover .cv .rows i{font-size:11px;line-height:1.2;white-space:normal;word-break:break-word;margin-top:2px}
+.s.cover .cv .rows .go{width:12px;height:12px}
+.s.cover .cv .bk{font-size:10px;letter-spacing:.2em;padding:6px 0 2px}
+.s.cover .cv .bk .ic{width:12px;height:12px}
+
+/* --- About Me (p02) --- */
+.s.about{
+  display:flex;flex-direction:column;align-items:center;
+  min-height:100svh;padding:56px 0 44px;
+  background:#07030a;
+}
+.s.about.on{
+  background:
+    radial-gradient(ellipse 95% 36% at 50% 18%,rgba(163,18,58,.24),transparent 72%),
+    radial-gradient(ellipse 85% 30% at 50% 88%,rgba(163,18,58,.14),transparent 70%),
+    #07030a;
+}
+.s.about:not(.on){min-height:52svh;padding-bottom:24px}
+.s.about .st{
+  width:176vw;max-width:none;flex:none;
+  --u:1.76vw;font-size:var(--u);
+  -webkit-mask-image:linear-gradient(#000 72%,transparent 100%);
+  mask-image:linear-gradient(#000 72%,transparent 100%);
+}
+.s.about .orb-p{top:5.2em}
+.s.about #lamp{width:9.5em;pointer-events:auto;cursor:pointer}
+.s.about #hint{
+  left:calc(50% + 2.3em);top:7.2em;
+  font-size:11px;padding:7px 11px;border-radius:7px;gap:6px;
+}
+.s.about:not(.on) #ac{display:none}
+.s.about #ac{
+  position:static;inset:auto;
+  width:100%;margin-top:-24px;padding:0 20px 24px;
+  display:flex;flex-direction:column;gap:10px;
+  pointer-events:auto;z-index:6;
+}
+.s.about #ac>*{
+  position:static!important;
+  width:auto!important;
+  text-align:left!important;
+}
+.s.about #ac h2{
+  font-size:25px;margin-top:16px;margin-bottom:2px;
+  color:#fff;letter-spacing:-.01em;
+}
+.s.about #ac p{font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.88)}
+.s.about #ac .t,.s.about #ac .e{
+  font-size:13px;line-height:1.45;color:rgba(255,255,255,.84);
+  padding:8px 0 8px 13px;
+  border-left:2px solid rgba(224,24,63,.55);
+}
+.s.about #ac .t b,.s.about #ac .e b{color:#fff;margin-bottom:2px}
+.s.about #ac .t small{
+  margin-top:12px;padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.1);
+  font-size:12.5px;opacity:.92;
+}
+.s.about #ac .sks{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;max-width:none;width:100%!important;
+  margin-top:6px;padding:14px 12px;
+  border-radius:16px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.09);
+}
+.s.about #ac .sk{font-size:11px}
+.s.about #ac .sk::before{inset:6px;background:#12050a}
+.s.about #ac .sk b{font-size:14px}
+.s.about #ac .sk i{font-size:11.5px}
+
+/* --- Thank You & Finale (p23) --- */
+.s[data-page=p23] .mob{padding-top:78px;padding-bottom:64px;gap:22px;align-items:center}
+.s[data-page=p23] .fin{position:static;transform:none;gap:16px;width:100%}
+.s[data-page=p23] .fin .fh{font-size:11px;letter-spacing:.2em;text-align:center;line-height:1.45}
+.s[data-page=p23] .fin .fb{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.s[data-page=p23] .fin button{font-size:12px;padding:13px 22px}
+
+/* --- Tablet / HP lebar (560px - 820px) --- */
+@media(min-width:560px){
+  .mob{padding:84px 32px 52px;gap:22px}
+  .m-grid{gap:16px}
+  .m-info{grid-template-columns:repeat(2,1fr);gap:16px 24px}
+  .s.cover .st{--u:2.3vw;padding:84px 36px 36px}
+  .cv .c-cd{height:400px}
+  .cv .card{--w:270px!important}
+  .cv .sd.card{--w:226px!important}
+  .s.about .st{--u:1.5vw;width:150vw}
+  .s.about #ac{max-width:640px;padding:10px 32px 32px}
+}

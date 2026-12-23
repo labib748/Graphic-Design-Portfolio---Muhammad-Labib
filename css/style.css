@@ -96,6 +96,7 @@ body{font-family:Montserrat,sans-serif;color:#fff;overflow-x:hidden}
 
 /* judul tersembunyi (hanya untuk mesin pencari / pembaca layar) */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mob{display:none}
 
 /* ===== sistem lapisan (js/assets.js) ===== */
 .st{isolation:isolate}
