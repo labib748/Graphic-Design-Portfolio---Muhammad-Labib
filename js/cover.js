@@ -17,10 +17,9 @@ const COVER_V2=true;
     card:{ kicker:'MY SOCIAL MEDIA', title:['Let’s','Connect'], hint:'TAP TO OPEN' },
     back:{ kicker:'MY CONTACT', title:'Let’s talk', button:'Back' },
     /* GANTI dengan akun aslimu: i = ikon (ig | be | in | wa | ml), n = nama, v = tulisan yang tampil, u = tautan */
-       contacts:[
+    contacts:[
       {i:'ig', n:'Instagram', v:'@amerta_2615',               u:'https://instagram.com/amerta_2615'},
       {i:'in', n:'LinkedIn',  v:'Muhammad Labib',             u:'https://www.linkedin.com/in/muhammad-labib-4a1134288/'},
-      {i:'wa', n:'WhatsApp',  v:'+62 831-0210-0348',          u:'https://wa.me/6283102100348'},
       {i:'ml', n:'Email',     v:'muhammadlabib748@gmail.com', u:'mailto:muhammadlabib748@gmail.com'},
     ],
   };
